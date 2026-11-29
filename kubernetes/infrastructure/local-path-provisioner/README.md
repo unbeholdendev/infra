@@ -21,6 +21,15 @@ but nothing enforces it: watch free space on the worker's EPHEMERAL filesystem.
 The provisioner runs privileged helper pods with `hostPath` mounts, so its
 namespace is the only one with a privileged Pod Security level.
 
+## Update the chart
+
+The chart is pinned to the commit for upstream release `v0.0.37`. To update
+it, review the upstream release notes, then fetch the release tag and resolve
+it to a commit with `git rev-parse '<tag>^{commit}'` in the upstream checkout.
+Check that the chart still renders with the HelmRelease values. Open a PR
+that updates `spec.ref.commit` in `release.yaml` and the release tag here.
+Renovate still proposes helper image updates.
+
 ## Prepare the node
 
 Before merging, with the working `TALOSCONFIG`:

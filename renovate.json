@@ -18,6 +18,14 @@
   },
   "packageRules": [
     {
+      "description": "Update the Local Path Provisioner chart from release tags in reviewed PRs",
+      "matchManagers": ["flux"],
+      "matchDatasources": ["git-refs"],
+      "matchPackageNames": ["https://github.com/rancher/local-path-provisioner"],
+      "matchFileNames": ["kubernetes/infrastructure/local-path-provisioner/release.yaml"],
+      "enabled": false
+    },
+    {
       "matchDatasources": [
         "terraform-provider",
         "terraform-module"
