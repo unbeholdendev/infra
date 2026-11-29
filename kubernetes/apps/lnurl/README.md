@@ -3,8 +3,7 @@
 Unbeholden LNURL runs on goddard through bitcoinix, with LND as its node. It
 serves the Lightning Address `*@unbeholden.dev`. The website on Giran proxies
 `/.well-known/lnurlp/` to `LNURL_URL`, which is
-`https://lnurl.home.unbeholden.dev`. In Dokploy, the website container has an
-Extra Hosts entry of `lnurl.home.unbeholden.dev:192.168.4.200`.
+`https://lnurl.home.unbeholden.dev`.
 
 Traefik serves that name with the wildcard certificate and proxies to
 `192.168.4.11:8081` through a selectorless Service and a manual EndpointSlice.

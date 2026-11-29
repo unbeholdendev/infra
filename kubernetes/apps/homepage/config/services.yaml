@@ -77,7 +77,7 @@
         description: Profile and repositories
     - Umami:
         icon: umami.png
-        href: https://umami.unbeholden.dev
+        href: https://umami.home.unbeholden.dev
         description: Web analytics
     - ntfy:
         icon: ntfy.png

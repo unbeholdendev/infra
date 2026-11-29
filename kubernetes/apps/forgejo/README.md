@@ -17,8 +17,9 @@ Keep the router's WAN forwards and public gateway routes away from `.200`.
 
 Giran retains tailnet access to `.200:443` and `.200:222` through Headscale's
 `tag:giran` grant. Applications on Giran must use `git.home.unbeholden.dev` so
-HTTPS certificate validation and Traefik routing work. The hostname must resolve
-to `.200`, reached through the tailnet subnet route. The IP-based HTTPS grant
+HTTPS certificate validation and Traefik routing work. Public DNS resolves
+`*.home.unbeholden.dev` to `.200`, reached through the tailnet subnet route, so
+Giran's containers need no Extra Hosts entry. The IP-based HTTPS grant
 covers the shared Traefik listener, not only Forgejo. Do not proxy it publicly.
 
 ## Storage and process

@@ -5,9 +5,8 @@ the private Traefik listener at `192.168.4.200`, using the wildcard certificate.
 It runs one replica as UID/GID 1000 and keeps collections on the `storage`
 claim from the `local-path` StorageClass, on `talos-worker-01`.
 
-AdGuard rewrites the name to `.200`. calrs on Giran reaches it over the tailnet
-with an `extra_hosts` entry for the name; Traefik routes by hostname, so clients
-must use the name, not the IP.
+calrs on Giran reaches it over the tailnet. Traefik routes by hostname, so
+clients must use the name, not the IP.
 
 ## Users
 

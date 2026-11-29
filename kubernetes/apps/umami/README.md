@@ -1,9 +1,10 @@
 # Umami
 
-Umami serves `https://umami.unbeholden.dev` on the private Traefik listener at
-`192.168.4.200`, with its own Let's Encrypt certificate, as ntfy does. AdGuard
-rewrites the name to `.200`; public DNS points at Giran, which proxies over the
-tailnet to `.200`, so sites' visitors can load the tracker.
+Umami serves `https://umami.home.unbeholden.dev` on the private Traefik
+listener at `192.168.4.200`, using the wildcard certificate. Sites on Giran
+proxy only `/u/script.js` and `/u/api/send` to it over the tailnet and pass the
+visitor's address in the payload or `True-Client-IP`. Do not load the tracker
+from this name in a browser: visitors cannot reach it.
 
 Postgres runs as its own Deployment in the namespace, on the `postgres` claim
 from the `local-path` StorageClass on `talos-worker-01`. The SOPS Secret
@@ -41,16 +42,6 @@ kubectl -n umami rollout status deployment/umami --timeout=5m
 
 ```sh
 flux reconcile kustomization flux-system --with-source
-kubectl -n umami wait --for=condition=Ready certificate/umami --timeout=20m
 kubectl -n umami rollout status deployment/postgres deployment/umami --timeout=5m
-curl --fail --resolve umami.unbeholden.dev:443:192.168.4.200 https://umami.unbeholden.dev/api/heartbeat
+curl --fail https://umami.home.unbeholden.dev/api/heartbeat
 ```
-
-## Giran route
-
-Giran's Dokploy Traefik routes `umami.unbeholden.dev` to `https://192.168.4.200`,
-passing the Host header, with `serverName: umami.unbeholden.dev` in its servers
-transport so the certificate check passes. Giran's `X-Forwarded-For` reaches
-Umami because Traefik trusts it from the cluster (see
-[Traefik](../../infrastructure/traefik/)); a visit from outside should show the
-right country.

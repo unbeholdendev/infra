@@ -13,7 +13,6 @@ spec:
           dnsNames:
             - "*.home.unbeholden.dev"
             - ntfy.unbeholden.dev
-            - umami.unbeholden.dev
         dns01:
           webhook:
             groupName: cert-manager-webhook-spaceship.hjwylde.github.io

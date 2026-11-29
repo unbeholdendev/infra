@@ -117,8 +117,8 @@ deployment and manual backups.
 ## Umami
 
 [`apps/umami`](apps/umami/) runs Umami and its own Postgres at
-`umami.unbeholden.dev` on `.200`, proxied publicly by Giran. Its README covers
-backups, restores and Giran's route.
+`umami.home.unbeholden.dev` on `.200`. Sites on Giran proxy its tracker. Its
+README covers backups and restores.
 
 ## Vaultwarden
 
