@@ -119,12 +119,15 @@ the Go `yq` v4 installed, not the Python wrapper.
 
 ```sh
 talosctl --nodes "$CP_IP" get manifests 05-flannel -o yaml |
-  yq '.spec[] | splitDoc' > flannel-rendered.yaml
+  yq '.spec[] | splitDoc |
+    .metadata.annotations."config.k8s.io/owning-inventory" =
+    "talos-bootstrap-manifests-inventory"' > flannel-rendered.yaml
 kubectl diff --server-side --field-manager=talos -f flannel-rendered.yaml
 ```
 
-Review the diff for the policy container and its RBAC, then sync the manifest
-with `kubectl apply --server-side --field-manager=talos -f flannel-rendered.yaml`.
+The rendered manifest omits Talos's inventory annotation, so the command adds
+it back. Review the diff for the policy container and its RBAC, then sync the
+manifest with `kubectl apply --server-side --field-manager=talos -f flannel-rendered.yaml`.
 Flux does not apply this patch.
 
 After the DaemonSet rollout, check that both pods have a ready
