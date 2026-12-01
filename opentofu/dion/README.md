@@ -97,6 +97,45 @@ After installation, disk boot takes priority over the ISO. To detach the ISO,
 change `cdrom.file_id` to `"none"` in `main.tf` and review another plan rather
 than changing it only in the Proxmox UI.
 
+## Enforce network policies
+
+Talos 1.14 manages the `kube-flannel` DaemonSet. Set
+`kubeNetworkPoliciesEnabled: true` in the control plane's existing
+`KubeFlannelCNIConfig` using
+[`flannel-network-policies.patch.yaml`](flannel-network-policies.patch.yaml).
+Keep the existing backend settings. If the private machine config uses the
+legacy `cluster.network` block, set
+`cluster.network.cni.flannel.kubeNetworkPoliciesEnabled: true` there instead.
+Talos rejects a Flannel document alongside the legacy network block.
+
+Before applying, validate the patched private config with the matching Talos
+client (`talosctl validate --mode metal --strict --config <file>`). Keep the
+original config for rollback. Apply the validated config to `talos-cp-01`
+through the normal Talos workflow. On an existing cluster, Talos renders the
+new Flannel manifest but skips resources already in its bootstrap inventory.
+Sync only `05-flannel` to update the DaemonSet and its RBAC. Run these commands
+from the admin machine with `CP_IP` set to the control-plane address and
+the Go `yq` v4 installed, not the Python wrapper.
+
+```sh
+talosctl --nodes "$CP_IP" get manifests 05-flannel -o yaml |
+  yq '.spec[] | splitDoc' > flannel-rendered.yaml
+kubectl diff --server-side --field-manager=talos -f flannel-rendered.yaml
+```
+
+Review the diff for the policy container and its RBAC, then sync the manifest
+with `kubectl apply --server-side --field-manager=talos -f flannel-rendered.yaml`.
+Flux does not apply this patch.
+
+After the DaemonSet rollout, check that both pods have a ready
+`kube-network-policies` container. From disposable pods in `reviewer` and
+`renovate`, check DNS, Forgejo HTTPS and public HTTPS succeed and a direct
+connection to a known reachable private service is blocked. Check that a
+Reviewer webhook completes, Renovate can reach its platform and registries,
+and Flux still reconciles. If enforcement breaks these paths, restore the
+original control-plane config, render and sync `05-flannel` again, and check
+that the policy container is gone from both pods.
+
 ## NixOS oren VM
 
 `oren.tf` manages oren, the NixOS VM that runs agents and T3 Code. It boots

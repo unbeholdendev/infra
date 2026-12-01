@@ -16,14 +16,18 @@ Vaultwarden, without giving the cluster access to Vaultwarden.
 
 ## Network policies
 
-The cluster runs Talos's Flannel without `kube-network-policies`, so it enforces
-no NetworkPolicy yet. Enable `kubeNetworkPoliciesEnabled` in the Talos Flannel
-config to enforce them. That also enforces Flux's own policies in `flux-system`.
+The last recorded cluster check found Talos Flannel running without
+`kube-network-policies`. See [the Talos rollout steps](../opentofu/dion/#enforce-network-policies)
+to enable enforcement. This also activates Flux's ingress policies in
+`flux-system`.
 
-[`components/internet-egress`](components/internet-egress/) denies a namespace's
-egress except DNS, Traefik on `.200` and non-private addresses. Reviewer and
-Renovate use it. A NetworkPolicy cannot name hosts, so it allows the whole
-internet.
+Reviewer and Renovate use [`internet-egress`](components/internet-egress/).
+The policy allows CoreDNS on TCP and UDP 53, Traefik HTTPS on TCP 8443, and
+IPv4 destinations outside the listed private, tailnet and link-local ranges.
+On Talos 1.14, the bundled policy agent evaluates traffic after Service DNAT,
+so the selectors match the CoreDNS and Traefik pods behind the DNS Service
+and `192.168.4.200:443`. The Traefik exception covers every HTTPS route on
+that listener. NetworkPolicy cannot restrict the internet rule by hostname.
 
 ## MetalLB
 
