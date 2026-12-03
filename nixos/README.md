@@ -56,7 +56,9 @@ Clients use `/etc/nix-bitcoin-secrets/lnd-cert` to verify the gRPC connection.
 heine runs two runners, both on `catthehacker/ubuntu:act-latest`:
 
 - `heine` serves `docker`, for checks and pull requests. It runs up to three
-  jobs at once. Jobs get no Docker socket.
+  jobs at once. Jobs get no Docker socket. They share a bun install cache in
+  `/var/cache/forgejo-runner/bun`, cleaned of files unused for 30 days. PR jobs
+  can write to it, which is acceptable because only the owner opens PRs.
 - `heine-build` serves `docker-build`, one job at a time, since its jobs share
   the host's Docker daemon. Jobs get the host's Docker socket
   (`docker_host: automount`), which buildx's `docker` driver needs, so they
