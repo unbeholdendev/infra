@@ -44,9 +44,18 @@ Flux keeps the `foray` Kustomization suspended until these are done.
      CLAUDE_CODE_OAUTH_TOKEN: <token from claude setup-token>
      S3_ACCESS_KEY_ID: <key with write access under spotlight-images/>
      S3_SECRET_ACCESS_KEY: <its secret>
+     AWS_REGION: <SES region>
+     AWS_ACCESS_KEY_ID: <IAM access key ID for SES>
+     AWS_SECRET_ACCESS_KEY: <IAM secret access key for SES>
+     EMAIL_FROM: <address on the verified SES domain>
+     OWNER_EMAIL: <recipient for edition gap alerts>
+     ADMIN_URL: https://foray.home.unbeholden.dev
    ```
 
-   The token lasts a year; renew it the same way.
+   The token lasts a year. Renew it with `claude setup-token`.
+   The admin sends the daily digest and edition gap alerts through SES.
+   Grant its AWS credentials `ses:SendEmail` and leave `SES_ENDPOINT` unset in
+   production. The S3 credentials above are for image storage.
 7. Remove `suspend: true` from
    [`clusters/homelab/foray.yaml`](../../clusters/homelab/foray.yaml) so Flux
    deploys it.
