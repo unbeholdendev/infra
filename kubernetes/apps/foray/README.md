@@ -26,9 +26,11 @@ Flux keeps the `foray` Kustomization suspended until these are done.
 3. Use `100.64.0.2` as the host in `DATABASE_URL` to match `networkpolicy.yaml`.
 4. On Giran, let PostgreSQL listen on its tailnet address and accept the
    `sotd` role from it. The production database, role and S3 bucket keep
-   their `sotd` names from before the rename to foray. The headscale policy
-   lets `tag:router` reach `tag:giran:5432`; apply it with
-   `playbooks/headscale.yml`.
+   their `sotd` names from before the rename to foray. Apply the Headscale
+   policy with `playbooks/headscale.yml` to allow `192.168.4.133/32` to reach
+   `tag:giran:5432`. OpenWrt must allow that forwarded connection and preserve
+   the worker's source IP. Giran must accept the advertised `192.168.4.0/24`
+   route for replies.
 5. On a trusted machine logged in to the Claude subscription, run
    `claude setup-token`. Never use an Anthropic API key.
 6. Fill the Secret with `sops edit kubernetes/apps/foray/env.sops.yaml`:
