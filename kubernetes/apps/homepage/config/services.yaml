@@ -79,6 +79,10 @@
         icon: umami.png
         href: https://umami.home.unbeholden.dev
         description: Web analytics
+    - foray:
+        icon: mdi-star-outline
+        href: https://foray.home.unbeholden.dev
+        description: Spotlight admin
     - ntfy:
         icon: ntfy.png
         href: https://ntfy.unbeholden.dev

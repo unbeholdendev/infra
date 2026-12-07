@@ -9,3 +9,4 @@ resources:
   - service.yaml
 components:
   - ../../components/internet-egress
+  - ../../components/traefik-egress

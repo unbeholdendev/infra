@@ -7,3 +7,4 @@ resources:
   - env.sops.yaml
 components:
   - ../../components/internet-egress
+  - ../../components/traefik-egress

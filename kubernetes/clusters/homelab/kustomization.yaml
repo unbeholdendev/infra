@@ -5,6 +5,7 @@ resources:
   - homepage.yaml
   - lnurl.yaml
   - forgejo.yaml
+  - foray.yaml
   - groat.yaml
   - ntfy.yaml
   - radicale.yaml

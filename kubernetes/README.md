@@ -21,13 +21,14 @@ The last recorded cluster check found Talos Flannel running without
 to enable enforcement. This also activates Flux's ingress policies in
 `flux-system`.
 
-Reviewer and Renovate use [`internet-egress`](components/internet-egress/).
-The policy allows CoreDNS on TCP and UDP 53, Traefik HTTPS on TCP 8443, and
-IPv4 destinations outside the listed private, tailnet and link-local ranges.
-On Talos 1.14, the bundled policy agent evaluates traffic after Service DNAT,
-so the selectors match the CoreDNS and Traefik pods behind the DNS Service
-and `192.168.4.200:443`. The Traefik exception covers every HTTPS route on
-that listener. NetworkPolicy cannot restrict the internet rule by hostname.
+[`internet-egress`](components/internet-egress/) allows CoreDNS on TCP and
+UDP 53 and IPv4 destinations outside the listed private, tailnet and
+link-local ranges. [`traefik-egress`](components/traefik-egress/) adds Traefik
+HTTPS on TCP 8443, which covers every HTTPS route on that listener. Reviewer and
+Renovate use both; foray uses only `internet-egress`. On Talos 1.14, the bundled
+policy agent evaluates traffic after Service DNAT, so the selectors match the
+CoreDNS and Traefik pods behind the DNS Service and `192.168.4.200:443`.
+NetworkPolicy cannot restrict the internet rule by hostname.
 
 ## MetalLB
 
@@ -129,6 +130,12 @@ README covers backups and restores.
 [`apps/vaultwarden`](apps/vaultwarden/) runs Vaultwarden at
 `vw.home.unbeholden.dev` on `.200`, with signups off. Its README covers
 users, backups and restores.
+
+## foray
+
+[`apps/foray`](apps/foray/) runs the foray admin and pipeline worker at
+`foray.home.unbeholden.dev` on `.200`, against PostgreSQL on Giran over the
+tailnet. Its README lists the steps before the first deploy.
 
 ## Renovate
 

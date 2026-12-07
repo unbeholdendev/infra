@@ -16,6 +16,9 @@
       "192.168.4.200:443",
       "192.168.4.200:222",
     ] },
+    { "action": "accept", "src": ["tag:router"], "dst": [
+      "tag:giran:5432",       // foray admin in the cluster to Giran's Postgres
+    ] },
     { "action": "accept", "src": ["amberdust@"], "dst": [
       "192.168.4.200:443",    // cal and the other cluster apps
       "192.168.5.2:30041",    // immich
