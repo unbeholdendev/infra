@@ -17,8 +17,6 @@ the queues still run.
 
 ## Before the first deploy
 
-Flux keeps the `foray` Kustomization suspended until these are done.
-
 1. Verify the cluster can pull the image pinned in `deployment.yaml`.
 2. Set `S3_BUCKET` in `admin-env`. The S3 client uses `AWS_REGION` by default.
    Set `S3_REGION` if the bucket is in a different region from SES. Set
@@ -58,9 +56,6 @@ Flux keeps the `foray` Kustomization suspended until these are done.
    The admin sends the daily digest and edition gap alerts through SES.
    Grant its AWS credentials `ses:SendEmail` and leave `SES_ENDPOINT` unset in
    production. The S3 credentials above are for image storage.
-7. Remove `suspend: true` from
-   [`clusters/homelab/foray.yaml`](../../clusters/homelab/foray.yaml) so Flux
-   deploys it.
 
 ## Egress
 

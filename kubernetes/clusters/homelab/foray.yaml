@@ -6,7 +6,6 @@ metadata:
 spec:
   dependsOn:
     - name: traefik
-  suspend: true
   interval: 10m
   path: ./kubernetes/apps/foray
   prune: true
