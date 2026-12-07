@@ -19,10 +19,10 @@ the queues still run.
 
 Flux keeps the `foray` Kustomization suspended until these are done.
 
-1. Pin the image in `deployment.yaml` to a pushed tag and its digest,
-   `<sha>@sha256:<digest>`.
-2. Set `S3_BUCKET` and `S3_REGION` in `deployment.yaml`. Add `S3_ENDPOINT` if
-   the provider needs one; a private-range endpoint is blocked by egress.
+1. Verify the cluster can pull the image pinned in `deployment.yaml`.
+2. Set `S3_BUCKET` in `admin-env`. The S3 client uses `AWS_REGION` by default.
+   Set `S3_REGION` if the bucket is in a different region from SES. Set
+   `S3_ENDPOINT` if the provider needs one. Egress blocks private endpoints.
 3. Use `100.64.0.2` as the host in `DATABASE_URL` to match `networkpolicy.yaml`.
 4. On Giran, let PostgreSQL listen on its tailnet address and accept the
    `sotd` role from it. The production database, role and S3 bucket keep
