@@ -21,12 +21,12 @@ the queues still run.
 2. Set `S3_BUCKET` in `admin-env`. The S3 client uses `AWS_REGION` by default.
    Set `S3_REGION` if the bucket is in a different region from SES. Set
    `S3_ENDPOINT` if the provider needs one. Egress blocks private endpoints.
-3. Use `100.64.0.2` as the host in `DATABASE_URL` to match `networkpolicy.yaml`.
-4. On Giran, let PostgreSQL listen on its tailnet address and accept the
-   `sotd` role from it. The production database, role and S3 bucket keep
-   their `sotd` names from before the rename to foray. Apply the Headscale
-   policy with `playbooks/headscale.yml` to allow `192.168.4.133/32` to reach
-   `tag:giran:5432`. OpenWrt must allow that forwarded connection and preserve
+3. Use `100.64.0.2:15432` in `DATABASE_URL` with the Foray database credentials
+   from Dokploy.
+4. On Giran, publish the Foray database on port `15432` and block that port
+   on the public interfaces. Apply the Headscale policy with
+   `playbooks/headscale.yml` to allow `192.168.4.133/32` to reach
+   `tag:giran:15432`. OpenWrt must allow that forwarded connection and preserve
    the worker's source IP. Giran must accept the advertised `192.168.4.0/24`
    route for replies.
 5. On a trusted machine logged in to the Claude subscription, run
@@ -40,7 +40,7 @@ the queues still run.
      name: admin-env
    type: Opaque
    stringData:
-     DATABASE_URL: postgres://<user>:<password>@<giran tailnet IP>:5432/<db>
+     DATABASE_URL: postgres://<user>:<password>@100.64.0.2:15432/foray
      CLAUDE_CODE_OAUTH_TOKEN: <token from claude setup-token>
      S3_ACCESS_KEY_ID: <key with write access under spotlight-images/>
      S3_SECRET_ACCESS_KEY: <its secret>
@@ -61,7 +61,7 @@ the queues still run.
 
 Web research fetches from inside the pod, so egress is limited to CoreDNS,
 public IPv4 ([`internet-egress`](../../components/internet-egress/)) and TCP
-5432 on Giran's tailnet IP. Private cluster, LAN and tailnet services,
+15432 on Giran's tailnet IP. Private cluster, LAN and tailnet services,
 including Traefik on `.200`, are blocked once the cluster
 [enforces policies](../../README.md#network-policies).
 

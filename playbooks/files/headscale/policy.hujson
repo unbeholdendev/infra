@@ -17,7 +17,7 @@
       "192.168.4.200:222",
     ] },
     { "action": "accept", "src": ["192.168.4.133/32"], "dst": [
-      "tag:giran:5432",       // foray admin in the cluster to Giran's Postgres
+      "tag:giran:15432",      // foray admin in the cluster to Giran's Postgres
     ] },
     { "action": "accept", "src": ["amberdust@"], "dst": [
       "192.168.4.200:443",    // cal and the other cluster apps

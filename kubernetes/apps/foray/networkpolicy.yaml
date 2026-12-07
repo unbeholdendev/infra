@@ -14,4 +14,4 @@ spec:
             cidr: 100.64.0.2/32
       ports:
         - protocol: TCP
-          port: 5432
+          port: 15432
