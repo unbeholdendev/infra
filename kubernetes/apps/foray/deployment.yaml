@@ -64,4 +64,4 @@ spec:
             sizeLimit: 1Gi
         - name: tmp
           emptyDir:
-            sizeLimit: 2Gi
+            sizeLimit: 6Gi
