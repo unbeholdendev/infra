@@ -1,7 +1,7 @@
 resource "proxmox_virtual_environment_vm" "heine" {
   node_name           = "dion"
   vm_id               = 112
-  name                = "heine-nixos"
+  name                = "heine"
   bios                = "ovmf"
   machine             = "q35"
   scsi_hardware       = "virtio-scsi-pci"

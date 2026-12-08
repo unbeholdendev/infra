@@ -146,12 +146,12 @@ from `scsi0` with an empty CD-ROM.
 
 | Proxmox name | ID | vCPU | RAM | System disk | MAC |
 | --- | --- | --- | --- | --- | --- |
-| oren-nixos | 111 | 8 | 16 GiB | 256 GiB | 02:00:00:04:01:14 |
+| oren | 111 | 8 | 16 GiB | 256 GiB | 02:00:00:04:01:14 |
 
 The NIC is VirtIO on `vmbr0`, VLAN 4, with the Proxmox firewall enabled. The
 guest sets `192.168.4.101/24` on `ens18` statically, with gateway and DNS
 `192.168.4.1`; keep `.101` out of dynamic allocation. Clients reach it on TCP 22
-and 3773. The Proxmox name is `oren-nixos`; the guest hostname is `oren`.
+and 3773.
 
 Dotfiles owns the guest: its system configuration, its Forgejo and GitHub
 credentials and its rebuilds. Keep oren out of `inventory.yml` and the
@@ -184,7 +184,7 @@ The guest's configuration lives in [`nixos`](../../nixos/README.md#heine).
 
 | Proxmox name | ID | vCPU | RAM | System disk | MAC |
 | --- | --- | --- | --- | --- | --- |
-| heine-nixos | 112 | 4 | 8 GiB | 32 GiB | 02:00:00:04:01:16 |
+| heine | 112 | 4 | 8 GiB | 32 GiB | 02:00:00:04:01:16 |
 
 It shares oren's hardware and network settings, at `192.168.4.16`. To install,
 confirm ID 112 is free on dion, upload the NixOS 26.05 minimal ISO as for

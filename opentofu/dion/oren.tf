@@ -1,7 +1,7 @@
 resource "proxmox_virtual_environment_vm" "oren" {
   node_name           = "dion"
   vm_id               = 111
-  name                = "oren-nixos"
+  name                = "oren"
   bios                = "ovmf"
   machine             = "q35"
   scsi_hardware       = "virtio-scsi-pci"
