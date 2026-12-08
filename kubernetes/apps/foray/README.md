@@ -59,11 +59,22 @@ the queues still run.
 
 ## Egress
 
-Web research fetches from inside the pod, so egress is limited to CoreDNS,
-public IPv4 ([`internet-egress`](../../components/internet-egress/)) and TCP
-15432 on Giran's tailnet IP. Private cluster, LAN and tailnet services,
-including Traefik on `.200`, are blocked once the cluster
-[enforces policies](../../README.md#network-policies).
+Once the cluster [enforces policies](../../README.md#network-policies), the
+admin can reach CoreDNS, public IPv4
+([`internet-egress`](../../components/internet-egress/)), Giran's tailnet IP on
+TCP 15432 and Postiz pods in the `postiz` namespace on TCP 5000. Other private
+destinations, including Traefik on `.200`, are blocked.
+
+## Postiz
+
+Leave all three Postiz settings unset until you have the organisation's API
+key and have chosen the target channels. Then set all three together in
+`admin-env` with `sops edit kubernetes/apps/foray/env.sops.yaml`.
+
+- `POSTIZ_API_URL` is `http://postiz.postiz.svc.cluster.local:5000/api/public/v1`.
+- `POSTIZ_API_KEY` is the raw Postiz organisation secret.
+- `POSTIZ_CHANNELS` is a JSON array of explicit targets. Each object requires
+  `id` and can include `settings` and `attachImage`.
 
 ## Check
 

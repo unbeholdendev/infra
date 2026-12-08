@@ -15,3 +15,25 @@ spec:
       ports:
         - protocol: TCP
           port: 15432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postiz-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: admin
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: postiz
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: postiz
+      ports:
+        - protocol: TCP
+          port: 5000
