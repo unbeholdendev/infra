@@ -28,7 +28,7 @@ locals {
       vm_id       = 101
       cores       = 4
       memory      = 8192
-      disk_size   = 32
+      disk_size   = 64
       mac_address = "02:00:00:04:01:02"
     }
   }

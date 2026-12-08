@@ -7,7 +7,7 @@ remain manual. No Talos credentials belong in this directory.
 | VM | ID | vCPU | RAM | Disk | MAC |
 | --- | --- | --- | --- | --- | --- |
 | talos-cp-01 | 100 | 2 | 4 GiB | 20 GiB | 02:00:00:04:01:01 |
-| talos-worker-01 | 101 | 4 | 8 GiB | 32 GiB | 02:00:00:04:01:02 |
+| talos-worker-01 | 101 | 4 | 8 GiB | 64 GiB | 02:00:00:04:01:02 |
 
 The VMs use Dion's `local-lvm`, `vmbr0` and VLAN 4. Thin provisioning does not
 remove the need to monitor pool usage.
