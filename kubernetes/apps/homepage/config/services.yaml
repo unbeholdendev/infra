@@ -66,6 +66,10 @@
         icon: mdi-calendar-clock
         href: https://cal.unbeholden.dev
         description: Scheduling
+    - Postiz:
+        icon: postiz.png
+        href: https://postiz.home.unbeholden.dev
+        description: Social media scheduling
 - Development:
     - Forgejo:
         icon: forgejo.png

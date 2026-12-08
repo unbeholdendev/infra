@@ -119,6 +119,12 @@ covers storage, publisher tokens and Giran's public route.
 on `.200`, with its htpasswd file in a SOPS Secret. Its README covers users,
 deployment and manual backups.
 
+## Postiz
+
+[`apps/postiz`](apps/postiz/) runs Postiz with Temporal, Redis and its own
+Postgres at `postiz.home.unbeholden.dev` on the private Traefik listener. Its
+README covers secrets, media and backups.
+
 ## Umami
 
 [`apps/umami`](apps/umami/) runs Umami and its own Postgres at

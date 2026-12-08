@@ -11,6 +11,7 @@ resources:
   - radicale.yaml
   - renovate.yaml
   - reviewer.yaml
+  - postiz.yaml
   - umami.yaml
   - vaultwarden.yaml
   - wallet.yaml

@@ -1,0 +1,129 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postiz
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postiz
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postiz
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: temporal-namespace
+          image: docker.io/temporalio/admin-tools:1.32.2
+          command:
+            - sh
+            - -ec
+            - |
+              until temporal operator cluster health; do sleep 2; done
+              temporal operator namespace describe -n default >/dev/null ||
+                temporal operator namespace create -n default --retention 72h
+              until temporal operator search-attribute list -n default >/dev/null; do sleep 2; done
+          env:
+            - name: TEMPORAL_ADDRESS
+              value: temporal:7233
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+      containers:
+        - name: postiz
+          image: ghcr.io/gitroomhq/postiz-app:v2.26.1
+          envFrom:
+            - secretRef:
+                name: postiz
+          env:
+            - name: MAIN_URL
+              value: https://postiz.home.unbeholden.dev
+            - name: FRONTEND_URL
+              value: https://postiz.home.unbeholden.dev
+            - name: NEXT_PUBLIC_BACKEND_URL
+              value: https://postiz.home.unbeholden.dev/api
+            - name: BACKEND_INTERNAL_URL
+              value: http://localhost:3000
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: TEMPORAL_ADDRESS
+              value: temporal:7233
+            - name: IS_GENERAL
+              value: "true"
+            - name: DISABLE_REGISTRATION
+              value: "true"
+            - name: RUN_CRON
+              value: "true"
+            - name: STORAGE_PROVIDER
+              value: local
+            - name: UPLOAD_DIRECTORY
+              value: /uploads
+            - name: NEXT_PUBLIC_UPLOAD_DIRECTORY
+              value: /uploads
+            - name: ENCRYPTION_PROVIDER
+              value: local
+          securityContext:
+            allowPrivilegeEscalation: false
+          ports:
+            - name: http
+              containerPort: 5000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 2Gi
+            limits:
+              memory: 3Gi
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 30
+          volumeMounts:
+            - name: uploads
+              mountPath: /uploads
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: uploads
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postiz
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: postiz
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http
