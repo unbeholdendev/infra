@@ -67,14 +67,12 @@ destinations, including Traefik on `.200`, are blocked.
 
 ## Postiz
 
-Leave all three Postiz settings unset until you have the organisation's API
-key and have chosen the target channels. Then set all three together in
-`admin-env` with `sops edit kubernetes/apps/foray/env.sops.yaml`.
+Once you have the organisation's API key, set both Postiz settings together in
+`admin-env` with `sops edit kubernetes/apps/foray/env.sops.yaml`. Then choose
+the channels in the admin's Social page.
 
 - `POSTIZ_API_URL` is `http://postiz.postiz.svc.cluster.local:5000/api/public/v1`.
-- `POSTIZ_API_KEY` is the raw Postiz organisation secret.
-- `POSTIZ_CHANNELS` is a JSON array of explicit targets. Each object requires
-  `id` and can include `settings` and `attachImage`.
+- `POSTIZ_API_KEY` is the raw Postiz organisation key.
 
 ## Check
 
