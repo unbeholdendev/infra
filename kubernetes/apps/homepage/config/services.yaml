@@ -5,7 +5,7 @@
         description: Router
     - AdGuard Home:
         icon: adguard-home.png
-        href: http://192.168.1.1:8080
+        href: https://adguard.home.unbeholden.dev
         description: DNS and ad blocking
     - Switch:
         icon: mdi-switch

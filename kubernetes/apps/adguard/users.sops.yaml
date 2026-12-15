@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: adguard-users
+stringData:
+    users.yaml: ENC[AES256_GCM,data:qSRLnhXtqZfnvTLcV7E6jnZV4NQHnJ1htBf3mnUuOhHeLNpGIzlw5KmRiq25rO6bbCMYn64GfFRMvvFXbh1xUf0p83IyrdHBds7P20uWvHg5KtIR1KHnsuzTcXj7nHqdXw==,iv:QgY6Eg1lsk4e1Xe9JWxNPPGpktJJ6VpnNlvKY+lNBUs=,tag:j24apdPmmet1ml6sJEeGzQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBCdTVON1ZKTll5T1hPSHNx
+            eVRYVFlNS3ZrVFFPN084VE55K2F1OEVQT1ZzCi9kZXBpV1ZZV2J0dFZVZDJuQU5R
+            aFBFRnRsaFFtSDlIanhQeXlkVC8reU0KLS0tIEpSNWRYdnhPV2tqNTltRDduK29L
+            QkN1Y1ExcFpESkJWemo4dCtJR0hPOVEKuW8glKrJnzS+AIpPsamxKpHhkY6bPvyr
+            f3Hy9vibsC7zvHygQjqY5MujdaDL09UHLPgi3jl1NECA0BV2mPKC1g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1mxt9m530pkxpsr0d29fafltd8ln27yfk5sk3mnjqlrpjhq334uhsnhpuh7
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T21:25:10Z"
+    mac: ENC[AES256_GCM,data:rGJ05CAa/xNRzWh2fnMghgccAWKNjb+dIxWRCLY9JOVQMH612BVkopRWz1gxsCGUl8qpS//JDggeaVS53e4AhpGlBZDwTojj/11VXNpkyZpL7ion1OMc2sVKcF/xyrmgtypUivlPYFqxSw/BO1kobksPoUfvxWoJscKZj+5SNKQ=,iv:YbgxU50kMi6fhuo/v2amSbetYM4Mw3RDXrVrJt5RyUE=,tag:zvVAtE/4bqYEbY1Mn4XaMA==,type:str]
+    version: 3.13.3

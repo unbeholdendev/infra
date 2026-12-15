@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: adguard-dns
+  annotations:
+    metallb.io/address-pool: ingress
+    metallb.io/loadBalancerIPs: 192.168.4.200
+    metallb.io/allow-shared-ip: private-ingress
+spec:
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+  externalTrafficPolicy: Cluster
+  selector:
+    app.kubernetes.io/name: adguard
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: dns-udp
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: dns-tcp
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: adguard
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: adguard
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

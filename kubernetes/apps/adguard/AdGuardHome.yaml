@@ -1,0 +1,74 @@
+http:
+  address: 0.0.0.0:3000
+  session_ttl: 30d
+auth_attempts: 5
+block_auth_min: 15
+language: en
+theme: auto
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 5353
+  ratelimit: 0
+  refuse_any: true
+  upstream_dns:
+    - https://dns.quad9.net/dns-query
+    - https://dns.cloudflare.com/dns-query
+  bootstrap_dns:
+    - 9.9.9.10
+    - 1.1.1.1
+  upstream_mode: load_balance
+  blocked_hosts:
+    - version.bind
+    - id.server
+    - hostname.bind
+  cache_enabled: true
+  cache_size: 4194304
+  cache_optimistic: true
+  enable_dnssec: true
+  use_private_ptr_resolvers: false
+  hostsfile_enabled: false
+querylog:
+  interval: 6h
+  size_memory: 1000
+  enabled: true
+  file_enabled: false
+statistics:
+  interval: 1d
+  enabled: true
+filters:
+  - enabled: true
+    url: https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+    name: AdGuard DNS filter
+    id: 1
+  - enabled: true
+    url: https://adaway.org/hosts.txt
+    name: AdAway Default Blocklist
+    id: 2
+user_rules:
+  - '@@||ads.google.com^'
+filtering:
+  rewrites:
+    - domain: '*.home.unbeholden.dev'
+      answer: 192.168.4.200
+      enabled: true
+    - domain: ntfy.unbeholden.dev
+      answer: 192.168.4.200
+      enabled: true
+    - domain: umami.unbeholden.dev
+      answer: 192.168.4.200
+      enabled: true
+  filters_update_interval: 24
+  filtering_enabled: true
+  rewrites_enabled: true
+  protection_enabled: true
+clients:
+  runtime_sources:
+    whois: false
+    arp: false
+    rdns: false
+    dhcp: false
+    hosts: false
+log:
+  enabled: true
+schema_version: 35
