@@ -23,10 +23,26 @@ Codex runs its shell commands in a bubblewrap sandbox, which needs user
 namespaces. The runtime's default seccomp profile blocks them, so the container
 runs with `seccompProfile: Unconfined`, as the app's Docker Compose file does.
 Pod Security `restricted` and `baseline` both forbid that, so the namespace
-enforces `privileged`. Without it Codex reviews from the diff alone.
+enforces `privileged`. Talos also allows no user namespaces by default, so the
+worker needs [`userns.patch.yaml`](userns.patch.yaml). Other pods keep the
+default seccomp profile, which still blocks them. Without both, Codex reviews
+from the diff alone.
 
 `agy` writes to `~/.gemini` whatever `GEMINI_HOME` says, so `/home/bun` is an
 emptyDir.
+
+## Prepare the node
+
+With the working `TALOSCONFIG`:
+
+```sh
+talosctl --nodes 192.168.4.133 patch mc --patch @kubernetes/apps/reviewer/userns.patch.yaml
+talosctl --nodes 192.168.4.133 read /proc/sys/user/max_user_namespaces
+kubectl -n reviewer exec deploy/reviewer -- sh -c 'cd /tmp && PATH=$PATH:/app/node_modules/.bin CODEX_HOME=/app/credentials/codex codex sandbox -- echo ok'
+```
+
+The last command prints `ok`. Keep the patch in the worker's machine
+configuration when reprovisioning.
 
 ## Credentials
 
