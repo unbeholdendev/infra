@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: reviewer
-          image: git.home.unbeholden.dev/unbeholden/reviewer:latest@sha256:05c773a5485356eb3c5edf337071b58920d52c85f25d0b5491f5fdd62e3ac24a
+          image: git.home.unbeholden.dev/unbeholden/reviewer:latest@sha256:b8db39132aaa3d8c3ff25228829801bde306a004cb0e04cb1cf17225fc87ad65
           env:
             - name: FORGEJO_URL
               value: https://git.home.unbeholden.dev
@@ -36,6 +36,8 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
+            seccompProfile:
+              type: Unconfined
             capabilities:
               drop:
                 - ALL
@@ -56,6 +58,8 @@ spec:
               mountPath: /app/credentials
             - name: tmp
               mountPath: /tmp
+            - name: home
+              mountPath: /home/bun
       volumes:
         - name: credentials
           persistentVolumeClaim:
@@ -63,3 +67,6 @@ spec:
         - name: tmp
           emptyDir:
             sizeLimit: 2Gi
+        - name: home
+          emptyDir:
+            sizeLimit: 1Gi

@@ -12,10 +12,21 @@ the repositories it reviews. The [`internet-egress`](../../components/internet-e
 NetworkPolicy limits the pod to DNS, Traefik and the internet, once the cluster
 [enforces it](../../README.md#network-policies).
 
-The server exits at startup without a usable subscription login in the
-`credentials` claim, which holds `auth.json` and `device-id`. Both stay out of
-Git. The refresh token rotates, so only one process may use the login at a
-time: stop the Deployment, and Flux with it, before touching the claim.
+The bot reviews with Codex, Claude Code and Antigravity's `agy`, in the order
+of `REVIEW_MODELS`, falling back to the next when one fails. Each signs in with
+a subscription, saved in the `credentials` claim under `codex/`, `claude/` and
+`antigravity/`. These stay out of Git. Refresh tokens rotate, so only one
+process may use a sign-in at a time: stop the Deployment, and Flux with it,
+before touching the claim.
+
+Codex runs its shell commands in a bubblewrap sandbox, which needs user
+namespaces. The runtime's default seccomp profile blocks them, so the container
+runs with `seccompProfile: Unconfined`, as the app's Docker Compose file does.
+Pod Security `restricted` and `baseline` both forbid that, so the namespace
+enforces `privileged`. Without it Codex reviews from the diff alone.
+
+`agy` writes to `~/.gemini` whatever `GEMINI_HOME` says, so `/home/bun` is an
+emptyDir.
 
 ## Credentials
 
@@ -35,7 +46,7 @@ stringData:
 
 ## Login
 
-To check the login, or sign in again when it can no longer refresh:
+To check the sign-ins, or sign in again:
 
 1. Stop the bot, and Flux so it doesn't restore the replica:
    ```sh
@@ -50,14 +61,21 @@ To check the login, or sign in again when it can no longer refresh:
    kubectl -n reviewer run creds --restart=Never --image="$IMAGE" --overrides='{"spec":{"securityContext":{"runAsNonRoot":true,"runAsUser":1000,"runAsGroup":1000,"fsGroup":1000,"seccompProfile":{"type":"RuntimeDefault"}},"containers":[{"name":"creds","image":"'"$IMAGE"'","command":["sleep","1800"],"env":[{"name":"FORGEJO_URL","value":"https://git.home.unbeholden.dev"}],"envFrom":[{"secretRef":{"name":"reviewer-env"}}],"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}},"volumeMounts":[{"name":"credentials","mountPath":"/app/credentials"}]}],"volumes":[{"name":"credentials","persistentVolumeClaim":{"claimName":"credentials"}}]}}'
    kubectl -n reviewer wait --for=condition=Ready pod/creds
    ```
-3. Check or renew the login. It makes no model request; if it prints a
-   sign-in URL, open it, sign in and paste the final redirect URL back:
+3. Check each CLI in `REVIEW_MODELS` and sign in where needed. It makes no
+   model request:
    ```sh
    kubectl -n reviewer exec -it creds -- bun src/login.ts
    kubectl -n reviewer delete pod creds
    ```
-   To force a new sign-in, run `kubectl -n reviewer exec creds -- rm
-   /app/credentials/auth.json` first. Keep `device-id`.
+   - Codex: `codex login --device-auth` prints a URL and a code. Device code
+     sign-in must be allowed in the ChatGPT security settings.
+   - Claude Code: `claude auth login --claudeai` prints a URL. Sign in and
+     paste the code back.
+   - Antigravity: `agy` prints a Google sign-in URL. Sign in and paste the code
+     back.
+
+   To force a new sign-in, remove that CLI's directory first, for example
+   `kubectl -n reviewer exec creds -- rm -r /app/credentials/codex`.
 4. Resume Flux, which scales the bot back to one:
    ```sh
    flux resume kustomization reviewer
