@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: redis
-          image: docker.io/library/redis:8.8.4-alpine
+          image: docker.io/library/redis:8.12.2-alpine
           args: [--save, "", --appendonly, "no"]
           securityContext:
             allowPrivilegeEscalation: false
