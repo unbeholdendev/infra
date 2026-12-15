@@ -28,9 +28,6 @@ worker needs [`userns.patch.yaml`](userns.patch.yaml). Other pods keep the
 default seccomp profile, which still blocks them. Without both, Codex reviews
 from the diff alone.
 
-`agy` writes to `~/.gemini` whatever `GEMINI_HOME` says, so `/home/bun` is an
-emptyDir.
-
 ## Prepare the node
 
 With the working `TALOSCONFIG`:
