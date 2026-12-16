@@ -13,10 +13,10 @@ dns:
   refuse_any: true
   upstream_dns:
     - https://dns.quad9.net/dns-query
-    - https://dns.cloudflare.com/dns-query
+    - https://security.cloudflare-dns.com/dns-query
   bootstrap_dns:
-    - 9.9.9.10
-    - 1.1.1.1
+    - 9.9.9.9
+    - 1.1.1.2
   upstream_mode: load_balance
   blocked_hosts:
     - version.bind
