@@ -7,7 +7,8 @@ pinned in `flake.nix` to a release tag. The root `flake.lock` pins the exact com
 through its own `nixpkgs-stable` input, because unstable drops
 `services.gitea-actions-runner`.
 
-`vm.nix` holds what both share: disk layout, boot, SSH and the guest agent.
+`vm.nix` holds what both share: disk layout, boot, SSH, the guest agent, and a
+weekly Nix GC that drops generations older than 14 days.
 
 ## Update bitcoinix
 
@@ -70,6 +71,10 @@ Each runner serves the actions cache through a proxy on heine's own address:
 Docker bridge, so the firewall accepts those ports on `br-+` only, not from the
 LAN. If a job's cache steps hang until a timeout, check that rule first. The
 firewall otherwise admits SSH, and the node exporter (9100) from the worker.
+
+Docker prunes weekly the containers, networks, images and buildx cache that
+are unused and older than 7 days, but no volumes. If that removes the runner
+image, the next job pulls it again.
 
 Both read the registration token from `/etc/forgejo-runner/token` as
 `TOKEN=<token>`, mode 600, not in Git. Each registers on first start, and again
