@@ -72,6 +72,7 @@ uci set https-dns-proxy.@https-dns-proxy[1].listen_port='5054'
 uci set https-dns-proxy.config.dnsmasq_config_update='-'
 uci commit https-dns-proxy
 uci delete dhcp.@dnsmasq[0].port
+uci set dhcp.@dnsmasq[0].localservice='0'
 uci set dhcp.@dnsmasq[0].noresolv='1'
 uci set dhcp.@dnsmasq[0].strictorder='1'
 uci add_list dhcp.@dnsmasq[0].server='192.168.4.200'
@@ -86,7 +87,10 @@ uci commit dhcp
 with itself on start, which would bypass AdGuard. `strictorder` keeps AdGuard
 first; without it dnsmasq sends queries to whichever server answers fastest.
 `rebind_protection` must stay `0`, or dnsmasq drops the rewrites to private
-addresses. Tailnet DNS stays on `100.64.0.1`, now answered by dnsmasq.
+addresses. `localservice='0'` lets dnsmasq answer Tailnet DNS on `100.64.0.1`:
+`tailscale0` holds a `/32` address, so OpenWrt's default `--local-service`
+drops queries from other `100.64.0.x` peers; the WAN firewall zone still blocks
+external port 53.
 
 Test the fallback with `kubectl -n adguard scale deployment/adguard --replicas=0`,
 then `nslookup example.com 192.168.1.1`, and scale back to 1. Each lookup waits

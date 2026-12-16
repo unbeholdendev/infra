@@ -4,8 +4,8 @@
   become: true
 
   vars:
-    headscale_version: 0.29.4
-    headscale_sha256: 1f65364716ae1fcc3845b1a65a47583469022e9c6f194dfdfeb25403f89f0841
+    headscale_version: 0.29.8
+    headscale_sha256: 11033dcbf681ff0d143fa1f4f9360ac69fe87d52e09228d4bd51c5d68577be50
     headscale_deb: "/var/cache/headscale_{{ headscale_version }}_linux_amd64.deb"
 
   tasks:
