@@ -26,7 +26,7 @@ spec:
     image:
       registry: codeberg.org
       repository: forgejo/forgejo
-      tag: 17.0.3
+      tag: 17.0.4
       rootless: false
     strategy:
       type: Recreate
