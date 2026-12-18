@@ -1,11 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [ ./vm.nix ];
 
   nix-bitcoin = {
     generateSecrets = true;
-    configVersion = "0.2.0";
+    configVersion = "0.2.2";
     secrets = {
       fulcrum-ssl-key.user = "fulcrum";
       fulcrum-ssl-cert.user = "fulcrum";
@@ -24,17 +24,6 @@
     enable = true;
     dataDir = "/data/lnd";
     rpcAddress = "192.168.4.11";
-    # bitcoinix grants payment RPCs only for withdraw vouchers and lacks TrackPaymentV2.
-    macaroons.unbeholden-lnurl.permissions = lib.mkForce (lib.concatMapStringsSep ","
-      (method: builtins.toJSON { entity = "uri"; action = method; }) [
-        "/lnrpc.Lightning/AddInvoice"
-        "/lnrpc.Lightning/LookupInvoice"
-        "/lnrpc.Lightning/ListInvoices"
-        "/lnrpc.Lightning/SubscribeInvoices"
-        "/lnrpc.Lightning/GetInfo"
-        "/routerrpc.Router/SendPaymentV2"
-        "/routerrpc.Router/TrackPaymentV2"
-      ]);
   };
 
   services.fulcrum = {
@@ -57,15 +46,6 @@
 
   services.unbeholden-lnurl = {
     enable = true;
-    # bitcoinix v0.2.0 packages 0.4.0; drop once it ships 0.7.0 or later.
-    package = config.nix-bitcoin.pkgs.unbeholden-lnurl.overrideAttrs (old: rec {
-      version = "0.7.0";
-      src = old.src.override {
-        tag = "v${version}";
-        hash = "sha256-grEVN0Mq0UY2XhPJrvUnkjjpkCmg0q+8KtbpleO4iPM=";
-      };
-      ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
-    });
     address = "192.168.4.11";
     settings = {
       trusted_proxies = [ "192.168.4.133" ];

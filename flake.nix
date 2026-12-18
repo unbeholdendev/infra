@@ -1,6 +1,6 @@
 {
   inputs = {
-    bitcoinix.url = "github:bitcoinix/bitcoinix/v0.2.0";
+    bitcoinix.url = "github:bitcoinix/bitcoinix/v0.2.2";
     nixpkgs.follows = "bitcoinix/nixpkgs";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
     disko = {
