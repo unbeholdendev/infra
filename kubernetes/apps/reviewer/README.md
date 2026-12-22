@@ -13,11 +13,11 @@ NetworkPolicy limits the pod to DNS, Traefik and the internet, once the cluster
 [enforces it](../../README.md#network-policies).
 
 The bot reviews with Codex, Claude Code and Antigravity's `agy`, in the order
-of `REVIEW_MODELS`, falling back to the next when one fails. Each signs in with
-a subscription, saved in the `credentials` claim under `codex/`, `claude/` and
-`antigravity/`. These stay out of Git. Refresh tokens rotate, so only one
-process may use a sign-in at a time: stop the Deployment, and Flux with it,
-before touching the claim.
+of the [`models` file](#switch-models) or, without one, `REVIEW_MODELS`, falling
+back to the next when one fails. Each signs in with a subscription, saved in the
+`credentials` claim under `codex/`, `claude/` and `antigravity/`. These stay out
+of Git. Refresh tokens rotate, so only one process may use a sign-in at a time:
+stop the Deployment, and Flux with it, before touching those directories.
 
 Codex runs its shell commands in a bubblewrap sandbox, which needs user
 namespaces. The runtime's default seccomp profile blocks them, so the container
@@ -57,6 +57,23 @@ stringData:
   WEBHOOK_SECRET: <webhook secret>
 ```
 
+## Switch models
+
+An optional `models` file on the `credentials` claim overrides `REVIEW_MODELS`
+from the next review or reply, with no restart. List only CLIs that are already
+[signed in](#login):
+
+```sh
+kubectl -n reviewer exec deploy/reviewer -- sh -c 'echo claude/claude-opus-5-5,codex/gpt-6.2-sol > /app/credentials/models'
+```
+
+Running jobs keep their list. If the file is invalid, the bot logs why and uses
+`REVIEW_MODELS`. To go back to `REVIEW_MODELS`:
+
+```sh
+kubectl -n reviewer exec deploy/reviewer -- rm /app/credentials/models
+```
+
 ## Login
 
 To check the sign-ins, or sign in again:
@@ -74,8 +91,8 @@ To check the sign-ins, or sign in again:
    kubectl -n reviewer run creds --restart=Never --image="$IMAGE" --overrides='{"spec":{"securityContext":{"runAsNonRoot":true,"runAsUser":1000,"runAsGroup":1000,"fsGroup":1000,"seccompProfile":{"type":"RuntimeDefault"}},"containers":[{"name":"creds","image":"'"$IMAGE"'","command":["sleep","1800"],"env":[{"name":"FORGEJO_URL","value":"https://git.home.unbeholden.dev"}],"envFrom":[{"secretRef":{"name":"reviewer-env"}}],"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}},"volumeMounts":[{"name":"credentials","mountPath":"/app/credentials"}]}],"volumes":[{"name":"credentials","persistentVolumeClaim":{"claimName":"credentials"}}]}}'
    kubectl -n reviewer wait --for=condition=Ready pod/creds
    ```
-3. Check each CLI in `REVIEW_MODELS` and sign in where needed. It makes no
-   model request:
+3. Check each CLI in the `models` file, or in `REVIEW_MODELS` without one, and
+   sign in where needed. It makes no model request:
    ```sh
    kubectl -n reviewer exec -it creds -- bun src/login.ts
    kubectl -n reviewer delete pod creds
