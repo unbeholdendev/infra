@@ -50,7 +50,7 @@ spec:
               memory: 128Mi
       containers:
         - name: postiz
-          image: ghcr.io/gitroomhq/postiz-app:v2.26.4
+          image: ghcr.io/gitroomhq/postiz-app:v2.30.0
           envFrom:
             - secretRef:
                 name: postiz
