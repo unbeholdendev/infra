@@ -18,6 +18,15 @@
   },
   "packageRules": [
     {
+      "description": "Temporal's server and the admin-tools that migrate its schema must match",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "docker.io/temporalio/server",
+        "docker.io/temporalio/admin-tools"
+      ],
+      "groupName": "temporal"
+    },
+    {
       "description": "Update the Local Path Provisioner chart from release tags in reviewed PRs",
       "matchManagers": ["flux"],
       "matchDatasources": ["git-refs"],

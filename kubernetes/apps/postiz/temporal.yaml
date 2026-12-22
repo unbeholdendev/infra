@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: schema
-          image: docker.io/temporalio/admin-tools:1.32.2
+          image: docker.io/temporalio/admin-tools:1.33.0
           command:
             - sh
             - -ec
@@ -67,7 +67,7 @@ spec:
               memory: 128Mi
       containers:
         - name: temporal
-          image: docker.io/temporalio/server:1.32.2
+          image: docker.io/temporalio/server:1.33.0
           env:
             - name: DB
               value: postgres12
