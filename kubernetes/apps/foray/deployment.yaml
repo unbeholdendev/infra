@@ -25,7 +25,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: admin
-          image: git.home.unbeholden.dev/unbeholden/foray-admin:816cb70@sha256:77089e85b916a3a73bcac17e356ea6b44a434cdb7079024d72d2e08faef39bc9
+          image: git.home.unbeholden.dev/unbeholden/foray-admin:335db97@sha256:203151d2db60eeb979b4927c8f21acdc90863186181215c55e38da90610ea4e0
           env:
             - name: HOME
               value: /home/admin
