@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: radicale
-          image: ghcr.io/kozea/radicale:3.9.3
+          image: ghcr.io/kozea/radicale:3.9.4
           args:
             - --config
             - /etc/radicale/config
