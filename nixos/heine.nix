@@ -7,6 +7,8 @@ in
 {
   imports = [ ./vm.nix ];
 
+  zramSwap.enable = true;
+
   virtualisation.docker = {
     enable = true;
     autoPrune = {
