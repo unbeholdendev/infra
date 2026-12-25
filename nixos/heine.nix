@@ -27,7 +27,7 @@ in
         tokenFile = "/etc/forgejo-runner/token";
         labels = [ "docker:${image}" ];
         settings = {
-          runner.capacity = 3;
+          runner.capacity = 2;
           cache.proxy_port = 8088;
           container = {
             options = "-v ${bunCache}:/root/.bun/install/cache";
