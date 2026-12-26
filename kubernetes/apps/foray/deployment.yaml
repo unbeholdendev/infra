@@ -53,6 +53,13 @@ spec:
               port: http
             periodSeconds: 10
             timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 15
           volumeMounts:
             - name: home
               mountPath: /home/admin

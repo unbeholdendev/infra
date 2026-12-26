@@ -15,6 +15,9 @@ Readiness waits on `GET /api/health` (foray#172). Until the admin serves it, the
 pod never becomes Ready and Flux's `foray` Kustomization stays not-ready, though
 the queues still run.
 
+Liveness requests `/`, the static page, so a database outage does not restart the
+admin. It restarts after about 2.5 minutes of continuous failure.
+
 ## Before the first deploy
 
 1. Verify the cluster can pull the image pinned in `deployment.yaml`.
