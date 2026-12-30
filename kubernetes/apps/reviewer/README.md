@@ -64,7 +64,7 @@ from the next review or reply, with no restart. List only CLIs that are already
 [signed in](#login):
 
 ```sh
-kubectl -n reviewer exec deploy/reviewer -- sh -c 'echo claude/claude-opus-5-5,codex/gpt-6.2-sol > /app/credentials/models'
+kubectl -n reviewer exec deploy/reviewer -- sh -c 'echo claude/claude-opus-5-6,codex/gpt-6.2-sol > /app/credentials/models'
 ```
 
 Running jobs keep their list. If the file is invalid, the bot logs why and uses

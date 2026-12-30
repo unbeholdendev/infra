@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: reviewer
-          image: git.home.unbeholden.dev/unbeholden/reviewer:latest@sha256:5bcc038ba644c406c5afe5d8a41a03dd5140e31851b0eb764391a6399ed2241f
+          image: git.home.unbeholden.dev/unbeholden/reviewer:latest@sha256:c0eeff50b11b868ffd36831c92ae211e091352ec5036e252202130d7cf8e0be8
           env:
             - name: FORGEJO_URL
               value: https://git.home.unbeholden.dev
