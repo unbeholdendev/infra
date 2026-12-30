@@ -1,7 +1,7 @@
 - Network:
     - OpenWrt:
         icon: openwrt.png
-        href: http://192.168.1.1
+        href: http://192.168.4.1
         description: Router
     - AdGuard Home:
         icon: adguard-home.png
