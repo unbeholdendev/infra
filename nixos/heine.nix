@@ -7,13 +7,17 @@ in
 {
   imports = [ ./vm.nix ];
 
+  boot.growPartition = true;
+  fileSystems."/".autoResize = true;
+
   zramSwap.enable = true;
 
   virtualisation.docker = {
     enable = true;
     autoPrune = {
       enable = true;
-      flags = [ "--all" "--filter" "until=168h" ];
+      dates = "daily";
+      flags = [ "--all" "--filter" "until=72h" ];
     };
   };
 

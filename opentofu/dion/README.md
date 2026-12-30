@@ -184,7 +184,7 @@ The guest's configuration lives in [`nixos`](../../nixos/README.md#heine).
 
 | Proxmox name | ID | vCPU | RAM | System disk | MAC |
 | --- | --- | --- | --- | --- | --- |
-| heine | 112 | 4 | 8 GiB | 32 GiB | 02:00:00:04:01:16 |
+| heine | 112 | 4 | 8 GiB | 64 GiB | 02:00:00:04:01:16 |
 
 It shares oren's hardware and network settings, at `192.168.4.16`. To install,
 confirm ID 112 is free on dion, upload the NixOS 26.05 minimal ISO as for

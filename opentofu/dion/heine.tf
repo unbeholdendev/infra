@@ -38,7 +38,7 @@ resource "proxmox_virtual_environment_vm" "heine" {
     datastore_id = "local-lvm"
     interface    = "scsi0"
     file_format  = "raw"
-    size         = 32
+    size         = 64
     cache        = "none"
     discard      = "on"
     ssd          = true

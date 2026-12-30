@@ -72,8 +72,8 @@ Docker bridge, so the firewall accepts those ports on `br-+` only, not from the
 LAN. If a job's cache steps hang until a timeout, check that rule first. The
 firewall otherwise admits SSH, and the node exporter (9100) from the worker.
 
-Docker prunes weekly the containers, networks, images and buildx cache that
-are unused and older than 7 days, but no volumes. If that removes the runner
+Docker prunes daily the containers, networks, images and buildx cache that
+are unused and older than 3 days, but no volumes. If that removes the runner
 image, the next job pulls it again.
 
 Both read the registration token from `/etc/forgejo-runner/token` as
@@ -85,3 +85,7 @@ Deploy changes from the repository root:
 ```sh
 nixos-rebuild switch --flake .#heine --target-host root@192.168.4.16
 ```
+
+The root partition and filesystem grow to fill the disk at boot. After
+enlarging the disk in `opentofu/dion/heine.tf`, apply it, deploy as above, then
+reboot heine.
