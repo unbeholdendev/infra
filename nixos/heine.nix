@@ -2,6 +2,7 @@
 
 let
   bunCache = "/var/cache/forgejo-runner/bun";
+  gradleCache = "/var/cache/forgejo-runner/gradle";
   image = "docker://catthehacker/ubuntu:act-latest@sha256:a17ca1ab0676e450e5383024da90a53521edbbcf1e85b13a4d4a20bd5663eaa9";
 in
 {
@@ -33,8 +34,8 @@ in
         settings = {
           cache.proxy_port = 8088;
           container = {
-            options = "-v ${bunCache}:/root/.bun/install/cache";
-            valid_volumes = [ bunCache ];
+            options = "-v ${bunCache}:/root/.bun/install/cache -v ${gradleCache}:/var/cache/gradle";
+            valid_volumes = [ bunCache gradleCache ];
           };
         };
       };
@@ -52,7 +53,10 @@ in
     };
   };
 
-  systemd.tmpfiles.rules = [ "d ${bunCache} 0755 root root 30d" ];
+  systemd.tmpfiles.rules = [
+    "d ${bunCache} 0755 root root 30d"
+    "d ${gradleCache} 0755 root root 30d"
+  ];
 
   services.prometheus.exporters.node = {
     enable = true;

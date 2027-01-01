@@ -58,8 +58,13 @@ heine runs two runners, both on `catthehacker/ubuntu:act-latest`:
 
 - `heine` serves `docker`, for checks and pull requests, one job at a time.
   Jobs get no Docker socket. They share a bun install cache in
-  `/var/cache/forgejo-runner/bun`, cleaned of files unused for 30 days. PR jobs
-  can write to it, which is acceptable because only the owner opens PRs.
+  `/var/cache/forgejo-runner/bun` and a Gradle cache in
+  `/var/cache/forgejo-runner/gradle`, mounted at `/var/cache/gradle`, both
+  cleaned of files unused for 30 days. PR jobs can write to both, which is
+  acceptable because only the owner opens PRs. Jobs that sign releases must not
+  read the Gradle cache. Jobs must copy from and back to it under a lock, and
+  never point Gradle at it directly: Gradle's own locks do not work between
+  containers.
 - `heine-build` serves `docker-build`, one job at a time, since its jobs share
   the host's Docker daemon. Jobs get the host's Docker socket
   (`docker_host: automount`), which buildx's `docker` driver needs, so they
