@@ -38,7 +38,7 @@ free on rune first; the plan should show one addition. Set `file_id` back to
 
 Before applying:
 
-1. Confirm ID 113 is free on rune and `192.168.4.17` is unused, then reserve that
+1. Confirm ID 113 is free on rune and `192.168.4.104` is unused, then reserve that
    address for the MAC in OpenWrt. HAOS uses DHCP.
 2. Enable the Import content type on rune's `local` storage.
 3. Download
@@ -49,7 +49,7 @@ Before applying:
    keeping its name. OpenTofu neither downloads nor verifies it.
 
 The plan should show one addition and no change to `goddard`. After applying,
-the first start takes several minutes. Then open <http://192.168.4.17:8123> and
+the first start takes several minutes. Then open <http://192.168.4.104:8123> and
 create the owner account straight away, because the first visitor can claim it.
 
 HAOS updates itself from its own UI. The image version only matters for a new
