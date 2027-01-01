@@ -15,9 +15,12 @@
     };
   };
 
+  zramSwap.enable = true;
+
   services.bitcoind = {
     enable = true;
     dataDir = "/data/bitcoind";
+    dbCache = 450;
   };
 
   services.lnd = {
@@ -33,6 +36,7 @@
       ssl = 192.168.4.11:50002
       cert = ${config.nix-bitcoin.secretsDir}/fulcrum-ssl-cert
       key = ${config.nix-bitcoin.secretsDir}/fulcrum-ssl-key
+      db_mem = 1024
     '';
   };
 
